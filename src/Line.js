@@ -1,10 +1,10 @@
-import Canvas from "@vislite/canvas"
-import getLoopColors from "vislite/lib/getLoopColors/index.es.js"
-import ruler from "vislite/lib/ruler/index.es.js"
-import Cardinal from "vislite/lib/Cardinal/index.es.js"
-import "./graphs/line.js"
-import "./graphs/xy-coordinate.js"
-import tooltip from "./graphs/tooltip.js"
+import Canvas from "@vislite/canvas/src/index"
+import getLoopColors from "vislite/lib/getLoopColors/index.es"
+import ruler from "vislite/lib/ruler/index.es"
+import Cardinal from "vislite/lib/Cardinal/index.es"
+import "./graphs/line"
+import "./graphs/xy-coordinate"
+import tooltip from "./graphs/tooltip"
 
 export function Line(option) {
     let that = this
@@ -83,13 +83,13 @@ export function Line(option) {
 
                 let currentPoint = this.data.points[hoverIndex]
                 if (currentPoint) {
-                    tooltip(true, event.x, event.y, "", [{
+                    tooltip(option.el, true, event.x, event.y, "", [{
                         label: option.xAxis.value[hoverIndex],
                         value: currentPoint.value,
                         color: currentPoint.color
                     }], notRefresh)
                 } else {
-                    tooltip(false, event.x, event.y, "", [], notRefresh)
+                    tooltip(option.el, false, event.x, event.y, "", [], notRefresh)
                 }
 
             }

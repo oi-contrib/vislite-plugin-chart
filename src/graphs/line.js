@@ -1,4 +1,4 @@
-import Canvas from "@vislite/canvas"
+import Canvas from "@vislite/canvas/src/index"
 import "../types/line"
 
 Canvas.defineElement("ui-line", function (attr) {

@@ -1,12 +1,12 @@
 {
   "name": "@vislite/chart",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "一些常用的可视化图表库",
   "main": "./dist/chart.js",
   "typings": "./types/index.d.ts",
   "scripts": {
     "start": "npm install && npm run dev",
-    "dev": "oipage-cli run \"rollup --config ./rollup.config.js -w\" \"oipage-cli serve -p 20000\"",
+    "dev": "oipage-cli run \"rollup --config ./rollup.config.js -w\" \"oipage-cli serve -p 20000 --open ./test/\"",
     "build": "rollup --config ./rollup.config.js && terser ./dist/chart.js --compress --mangle --output ./dist/chart.min.js"
   },
   "repository": {
@@ -24,6 +24,7 @@
   ],
   "license": "MIT",
   "devDependencies": {
+    "@oipage/cli": "^0.2.1",
     "@rollup/plugin-commonjs": "^28.0.6",
     "@rollup/plugin-node-resolve": "^16.0.1",
     "rollup": "^4.6.1",
@@ -31,7 +32,7 @@
   },
   "dependencies": {
     "@vislite/canvas": "^1.1.0",
-    "oipage": "^1.5.0",
-    "vislite": "^1.7.0"
+    "oipage": "^2.0.1",
+    "vislite": "^1.10.0"
   }
 }

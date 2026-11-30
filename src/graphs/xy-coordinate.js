@@ -1,4 +1,4 @@
-import Canvas from "@vislite/canvas"
+import Canvas from "@vislite/canvas/src/index"
 
 Canvas.defineElement("ui-xy-coordinate", function (attr) {
 

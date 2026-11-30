@@ -1,4 +1,4 @@
-import Canvas from "@vislite/canvas"
+import Canvas from "@vislite/canvas/src/index"
 import deepValue from "../tools/deepValue"
 
 Canvas.defineType("ui-line", (newValue, oldValue) => {

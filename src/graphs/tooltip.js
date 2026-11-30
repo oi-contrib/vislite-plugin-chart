@@ -2,7 +2,7 @@ import { setStyle } from "oipage/web/style/index.js"
 import jsonToStyle from "../tools/jsonToStyle.js"
 
 let tooltipEl
-export default function (show, x, y, title, items, notRefresh) {
+export default function (el, show, x, y, title, items, notRefresh) {
     if (!tooltipEl) {
         tooltipEl = document.createElement("div")
         document.body.appendChild(tooltipEl)
@@ -26,6 +26,12 @@ export default function (show, x, y, title, items, notRefresh) {
             display: "none"
         })
     }
+
+    // 返回元素的大小及其相对于视口的位置
+    let bounding = el.getBoundingClientRect()
+
+    x += bounding.left
+    y += bounding.top
 
     let w = 200, h = 300, d = 10, left, right, top, bottom
 

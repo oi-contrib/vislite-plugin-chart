@@ -1,10 +1,9 @@
-import Canvas from "@vislite/canvas"
-import getLoopColors from "vislite/lib/getLoopColors/index.es.js"
-import "./graphs/pieItemLabel.js"
-import tooltip from "./graphs/tooltip.js"
+import Canvas from "@vislite/canvas/src/index"
+import getLoopColors from "vislite/lib/getLoopColors/index.es"
+import "./graphs/pieItemLabel"
+import tooltip from "./graphs/tooltip"
 
 export function Pie(option) {
-
     this.__isRing = "isRing" in option ? option.isRing : false
     this.__beginDeg = "beginDeg" in option ? option.beginDeg : -0.5 * Math.PI
     this.__deg = "deg" in option ? option.deg : 2 * Math.PI
@@ -66,13 +65,13 @@ export function Pie(option) {
 
                 let currentArc = this.data.arcs[hoverIndex]
                 if (currentArc) {
-                    tooltip(true, event.x, event.y, "", [{
+                    tooltip(option.el,true, event.x, event.y, "", [{
                         label: currentArc.label,
                         value: currentArc.value,
                         color: currentArc.color
                     }], notRefresh)
                 } else {
-                    tooltip(false, event.x, event.y, "", [], notRefresh)
+                    tooltip(option.el,false, event.x, event.y, "", [], notRefresh)
                 }
 
             }

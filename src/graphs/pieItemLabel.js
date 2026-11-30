@@ -1,4 +1,4 @@
-import Canvas from "@vislite/canvas"
+import Canvas from "@vislite/canvas/src/index"
 import rotate from "vislite/lib/rotate/index.es"
 
 Canvas.defineElement("ui-pieItemLabel", function (attr) {
