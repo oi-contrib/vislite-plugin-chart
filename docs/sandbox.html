@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图表沙箱</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --surface: #ffffff;
+            --text: #24324a;
+            --faint: #7a8799;
+            --line: #e6ecf3;
+        }
+        html[data-theme="dark"] {
+            --bg: #151b26;
+            --surface: #1c2431;
+            --text: #d7e1f0;
+            --faint: #72849c;
+            --line: #2b3546;
+        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        #root { width: 100%; height: 100%; min-height: 0; }
+        #root canvas { display: block; }
+        .sandbox-empty {
+            display: grid;
+            place-items: center;
+            height: 100%;
+            padding: 24px;
+            text-align: center;
+            color: var(--faint);
+            font-size: 12.5px;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <div id="empty" class="sandbox-empty" hidden>预览依赖尚未就绪。</div>
+
+    <script src="./assets/vendor/vislite.umd.min.js"></script>
+    <script src="./assets/vendor/canvas.min.js"></script>
+    <script src="./assets/vendor/renderer3d.min.js"></script>
+    <script src="./assets/vendor/chart.js?v=1.2.6"></script>
+
+    <script>
+    (function () {
+        var root = document.getElementById("root");
+        var empty = document.getElementById("empty");
+        var instance = null;
+
+        function readTheme() {
+            try {
+                if (window.parent && window.parent.__chartTheme) return window.parent.__chartTheme;
+            } catch (e) { /* 跨域时忽略 */ }
+            var dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+            return dark ? "dark" : "light";
+        }
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.style.colorScheme = theme;
+            if (instance && typeof instance.setOption === "function") {
+                instance.setOption({ theme: theme });
+            }
+        }
+
+        function report(ok, message) {
+            try {
+                window.parent.postMessage({ type: "pg-result", ok: ok, message: message || "" }, "*");
+            } catch (e) { }
+        }
+
+        /* 从 import { A, B } from "@vislite/chart" 提取具名类名 */
+        function extractImports(code) {
+            var names = [];
+            var re = /import\s*\{([^}]+)\}\s*from\s*["'][^"']+["'];?/g;
+            var m;
+            while ((m = re.exec(code))) {
+                m[1].split(",").forEach(function (part) {
+                    var n = part.trim();
+                    if (n) names.push(n);
+                });
+            }
+            return names;
+        }
+
+        function stripImports(code) {
+            return code.replace(/import\s*\{[^}]+\}\s*from\s*["'][^"']+["'];?/g, "");
+        }
+
+        function run(code) {
+            if (!window.Chart) {
+                empty.hidden = false;
+                report(false, "图表产物尚未加载完成");
+                return;
+            }
+
+            // 清理上一实例与画布
+            if (instance && typeof instance.destroy === "function") {
+                try { instance.destroy(); } catch (e) { }
+            }
+            instance = null;
+            root.innerHTML = "";
+
+            var names = extractImports(code);
+            var locals = {};
+            for (var i = 0; i < names.length; i++) {
+                var n = names[i];
+                if (typeof window.Chart[n] !== "function") {
+                    report(false, "未导出的图表类：" + n);
+                    return;
+                }
+                locals[n] = window.Chart[n];
+            }
+
+            var body = stripImports(code);
+            var keys = Object.keys(locals);
+            var values = keys.map(function (k) { return locals[k]; });
+
+            try {
+                var factory = new Function(
+                    keys.concat(["document", "window", "root"]),
+                    body + "\n;return (typeof chart !== 'undefined' ? chart : null);"
+                );
+                instance = factory.apply(null, values.concat([document, window, root])) || instance;
+                applyTheme(readTheme());
+                report(true, "运行成功");
+            } catch (err) {
+                instance = null;
+                report(false, err && err.message ? err.message : String(err));
+            }
+        }
+
+        window.addEventListener("message", function (event) {
+            var data = event.data;
+            if (!data || data.type !== "pg-run") return;
+            run(String(data.code || ""));
+        });
+
+        /* 主题跟随父页轮询同步 */
+        var lastTheme = readTheme();
+        applyTheme(lastTheme);
+        setInterval(function () {
+            var theme = readTheme();
+            if (theme !== lastTheme) {
+                lastTheme = theme;
+                applyTheme(theme);
+            }
+        }, 400);
+
+        window.addEventListener("resize", function () {
+            if (instance && typeof instance.resize === "function") instance.resize();
+        });
+    })();
+    </script>
+</body>
+</html>

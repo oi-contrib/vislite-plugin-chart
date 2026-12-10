@@ -1,0 +1,262 @@
+/* -------------------------------------------------------------------------- playground layout */
+
+.pg-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.pg-current {
+    color: var(--header-ink);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pg-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    width: 100%;
+    max-width: var(--max);
+    height: calc(100vh - var(--header-h));
+    margin: 0 auto;
+    padding: 20px 30px 24px;
+}
+
+/* -------------------------------------------------------------------------- editor pane */
+
+.pg-editor {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.pg-tabs {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-soft);
+}
+
+.pg-tab {
+    padding: 11px 14px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+    transition: color .15s ease, border-color .15s ease;
+}
+
+.pg-tab:hover {
+    color: var(--ink-2);
+}
+
+.pg-tab.is-active {
+    color: var(--blue);
+    font-weight: 600;
+    border-bottom-color: var(--blue);
+}
+
+.pg-tabs-spacer {
+    flex: 1;
+}
+
+.pg-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 46px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.pg-lang {
+    padding: 2px 8px;
+    border-radius: 5px;
+    background: #f0c44b;
+    color: #3a2f00;
+    font: 700 11px/1.4 var(--mono);
+    letter-spacing: .04em;
+}
+
+.pg-toolbar-spacer {
+    flex: 1;
+}
+
+.pg-run {
+    border-color: var(--blue-line);
+    background: var(--blue);
+    color: #fff;
+}
+
+.pg-run:hover {
+    border-color: var(--blue-strong);
+    background: var(--blue-strong);
+    color: #fff;
+}
+
+.pg-code-pane {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    background: var(--code-bg);
+}
+
+.pg-code-highlight,
+.pg-code-input,
+.pg-code-full {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 16px 18px;
+    border: 0;
+    background: transparent;
+    color: var(--code-text);
+    font: 13px/1.75 var(--mono);
+    tab-size: 4;
+}
+
+/* 着色底层：与编辑框同字体同行高，承载 shader 高亮结果，不响应指针 */
+.pg-code-highlight {
+    z-index: 0;
+    overflow: auto;
+    white-space: pre;
+    pointer-events: none;
+}
+
+.pg-code-highlight code,
+.pg-code-full code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    white-space: inherit;
+    font: inherit;
+}
+
+.pg-code-input {
+    z-index: 1;
+    width: 100%;
+    resize: none;
+    outline: none;
+    overflow: auto;
+    white-space: pre;
+    /* 文字透明，透出下层着色；仅保留光标与选区 */
+    color: transparent;
+    caret-color: var(--code-text);
+}
+
+.pg-code-input::placeholder {
+    color: var(--faint);
+}
+
+.pg-code-full {
+    overflow: auto;
+}
+
+/* -------------------------------------------------------------------------- preview pane */
+
+.pg-preview {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg-soft);
+    overflow: hidden;
+}
+
+.pg-sandbox {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border: 0;
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.pg-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 16px;
+    border-top: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--muted);
+    font-size: 12.5px;
+}
+
+.pg-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #47b881;
+    box-shadow: 0 0 0 3px rgba(71, 184, 129, .15);
+}
+
+.pg-status.is-error .pg-status-dot {
+    background: #e86f6f;
+    box-shadow: 0 0 0 3px rgba(232, 111, 111, .15);
+}
+
+.pg-status.is-error {
+    color: #d9534f;
+}
+
+#pg-status-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* -------------------------------------------------------------------------- responsive */
+
+@media (max-width: 900px) {
+    .pg-layout {
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+        padding: 16px 18px 24px;
+    }
+
+    .pg-editor,
+    .pg-preview {
+        min-height: 360px;
+    }
+
+    .pg-code-highlight,
+    .pg-code-input,
+    .pg-code-full {
+        padding: 14px 14px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 520px) {
+    .pg-current {
+        display: none;
+    }
+
+    .pg-toolbar {
+        height: 42px;
+        padding: 0 12px;
+    }
+
+    .pg-editor,
+    .pg-preview {
+        min-height: 320px;
+    }
+}

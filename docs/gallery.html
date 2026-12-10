@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>示例广场 · @vislite/chart</title>
+    <meta name="description" content="@vislite/chart 全部图表示例：柱状、折线、饼图、散点、雷达、漏斗、仪表、组合、热力与三维图表。">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect x='4' y='18' width='5' height='12' rx='1.5' fill='%234c9be8'/%3E%3Crect x='12' y='10' width='5' height='20' rx='1.5' fill='%233fc1c9'/%3E%3Crect x='20' y='14' width='5' height='16' rx='1.5' fill='%2376c2f4'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./assets/css/tokens.css?v=1.2.1">
+    <link rel="stylesheet" href="./assets/css/layout.css?v=1.2.2">
+    <link rel="stylesheet" href="./assets/css/gallery.css">
+    <script src="./assets/vendor/shader.min.js"></script>
+    <script src="./assets/js/theme.js?v=1.2.1"></script>
+</head>
+<body class="gallery-page">
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="./index.html#/overview">
+            <svg class="brand-mark" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+                <rect x="4" y="18" width="5" height="12" rx="1.5" fill="currentColor"/>
+                <rect x="12" y="10" width="5" height="20" rx="1.5" fill="currentColor" opacity=".75"/>
+                <rect x="20" y="14" width="5" height="16" rx="1.5" fill="currentColor" opacity=".5"/>
+                <path d="M5 9 L14 5 L22 8 L29 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="brand-name">@vislite/chart</span>
+            <span class="brand-badge">v2.0.0</span>
+        </a>
+
+        <nav class="header-nav" aria-label="全站导航">
+            <a href="./index.html#/overview">开始使用</a>
+            <a href="./index.html#/guide-option">指南</a>
+            <a href="./index.html#/bar">图表</a>
+            <a href="./gallery.html" class="is-active">示例广场</a>
+            <a href="./index.html#/api-methods">API</a>
+            <a href="./index.html#/help">帮助</a>
+        </nav>
+
+        <div class="header-tools">
+            <button class="header-search" type="button" aria-label="搜索文档">
+                <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="m12.8 12.8 4 4" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+                <span class="search-label">搜索文档</span>
+                <kbd>⌘K</kbd>
+            </button>
+
+            <div class="theme-switch" role="group" aria-label="文档主题">
+                <button type="button" data-theme="light" title="浅色">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="3.2" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M12.4 3.6l-1.1 1.1M4.7 11.3l-1.1 1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                    <span class="theme-label">浅色</span>
+                </button>
+                <button type="button" data-theme="dark" title="深色">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M12.6 9.4A5.6 5.6 0 0 1 6.6 3.4a5.6 5.6 0 1 0 6 6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                    <span class="theme-label">深色</span>
+                </button>
+                <button type="button" data-theme="auto" title="跟随系统">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M2 8h12" stroke="currentColor" stroke-width="1.4"/></svg>
+                    <span class="theme-label">跟随系统</span>
+                </button>
+            </div>
+
+            <button class="icon-btn mobile-toggle" type="button" aria-label="打开导航">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8"/></svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<section class="gallery-hero">
+    <div class="gallery-hero-inner">
+        <div class="gallery-kicker">Examples</div>
+        <h1 class="gallery-title">示例广场</h1>
+        <p class="gallery-desc">基于 <code>@vislite/canvas</code> 与 <code>@vislite/renderer3d</code> 的轻量图表集合，覆盖直角坐标、饼系、极坐标与三维场景。点击卡片进入对应文档，示例预览由本地产物实时渲染。</p>
+    </div>
+</section>
+
+<div class="gallery-layout">
+    <aside class="gallery-sidebar">
+        <div class="gallery-side-label">分类</div>
+        <div class="gallery-filters" id="gallery-filters">
+            <button class="gallery-filter is-active" type="button" data-category="all">全部 <span class="filter-count">0</span></button>
+            <button class="gallery-filter" type="button" data-category="直角坐标">直角坐标 <span class="filter-count">0</span></button>
+            <button class="gallery-filter" type="button" data-category="饼与环形">饼与环形 <span class="filter-count">0</span></button>
+            <button class="gallery-filter" type="button" data-category="极坐标">极坐标 <span class="filter-count">0</span></button>
+            <button class="gallery-filter" type="button" data-category="三维">三维 <span class="filter-count">0</span></button>
+        </div>
+        <div class="gallery-side-note">
+            <strong>重型可视化</strong>
+            多轴编排、数据缩放、视觉映射、桑基 / 旭日 / 关系网络等复杂图型，请参考姊妹库 <strong><a href="https://handless-ui.github.io/H5Charts/" target="_blank" rel="noreferrer">H5Charts</a></strong>。
+        </div>
+    </aside>
+
+    <div class="gallery-main">
+        <div class="gallery-main-head">
+            <div>
+                <h2>全部示例</h2>
+                <p id="gallery-count">2D Canvas 与 WebGL 双内核</p>
+            </div>
+            <a class="btn" href="./index.html#/guide-option">阅读指南</a>
+        </div>
+
+        <div class="example-grid" id="example-grid"></div>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <span class="footer-brand">
+            <svg class="brand-mark" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+                <rect x="4" y="18" width="5" height="12" rx="1.5" fill="currentColor"/>
+                <rect x="12" y="10" width="5" height="20" rx="1.5" fill="currentColor" opacity=".75"/>
+                <rect x="20" y="14" width="5" height="16" rx="1.5" fill="currentColor" opacity=".5"/>
+            </svg>
+            @vislite/chart
+        </span>
+        <span>MIT License · 代码着色由 @oipage/shader 提供</span>
+        <nav class="footer-links" aria-label="页脚">
+            <a href="./index.html#/overview">文档</a>
+            <a href="https://github.com/oi-contrib/vislite-plugin-chart" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://handless-ui.github.io/H5Charts/" target="_blank" rel="noreferrer">H5Charts</a>
+        </nav>
+    </div>
+</footer>
+
+<script src="./assets/js/manifest.js?v=1.2.1"></script>
+<script src="./assets/js/examples.js?v=1.2.3"></script>
+<script src="./assets/js/prototype.js?v=1.2.4"></script>
+<script src="./assets/js/search.js?v=1.2.2"></script>
+</body>
+</html>

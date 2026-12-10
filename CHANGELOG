@@ -15,3 +15,17 @@ v1.1.0:
       - 新增功能
         1、Line 折线图
         2、Bar 直方图
+v2.0.0:
+    date:2026-12-10
+    changes:
+      - 本次为非兼容改造，API、导出结构与产物格式较 v1.x 有调整，升级前请核对迁移说明
+        ( 原v1.x将独立一个分支： https://github.com/oi-contrib/vislite-plugin-chart/blob/v1.x/CHANGELOG 继续维护 ) 
+      - 优化改造
+        1、优化打包，产物拆分 UMD / ESM / CJS 三种格式
+      - 新增功能
+        1、直角坐标：Scatter 散点 / 气泡图、Combo 柱线组合图、Heatmap 热力矩阵图
+        2、饼与环形：Funnel 漏斗图、Gauge 仪表盘
+        3、极坐标：Radar 雷达图
+        4、三维：Bar3D 三维柱状图、Scatter3D 三维散点图（基于 @vislite/renderer3d）
+        5、直角坐标图（Bar / Line / Scatter / Combo / Radar）内置图例，支持点击联动系列显隐，触发 `legendselectchanged` 事件
+        6、三维图表内置鼠标轨道控制（拖拽旋转、滚轮缩放，`controls` 可整体或分项关闭），悬浮命中元素略微提亮、未命中保持原色（`hover` 可配置）

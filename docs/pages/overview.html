@@ -1,0 +1,194 @@
+<nav class="breadcrumb" aria-label="面包屑">
+    <a href="#/overview">首页</a>
+    <span class="sep">/</span>
+    <span>开始使用</span>
+</nav>
+
+<h1><span class="class-name">@vislite/chart</span> 概览</h1>
+<p class="lead">基于 <code>vislite</code> 生态的轻量常用图表集合，2D Canvas 与 WebGL 双内核；每个图表是独立构造器，扁平配置、小体积、与 vislite 动画和状态原生一致。</p>
+
+<div class="version-card">
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M10 2.5 17 6.5v7L10 17.5 3 13.5v-7Z" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M10 6.5v4m0 0 2.2 2.2M10 10.5 7.8 12.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    <p>当前版本 <strong>v2.0.0</strong>，内置 11 个图表：直角坐标 5 个、饼与环形 3 个、极坐标 1 个、三维 2 个。多轴编排、数据缩放、视觉映射、桑基 / 旭日 / 关系网络等复杂图型，请参考姊妹库 <strong><a href="https://handless-ui.github.io/H5Charts/" target="_blank" rel="noreferrer">H5Charts</a></strong>。</p>
+</div>
+
+<section>
+    <h2 id="install">安装与引入</h2>
+    <p><code>vislite</code>、<code>@vislite/canvas</code>、<code>@vislite/renderer3d</code> 为 peer dependency，按提示安装即可。</p>
+
+    <div class="code-card">
+        <div class="code-head">
+            <span class="code-dots"><i></i><i></i><i></i></span>
+            <span class="code-file">terminal</span>
+            <span class="code-lang">Shell</span>
+            <button class="code-copy" type="button">复制</button>
+        </div>
+<pre tag="shell">npm install @vislite/chart</pre>
+    </div>
+
+    <p>沿用既有具名导入方式，按需取用：</p>
+    <div class="code-card">
+        <div class="code-head">
+            <span class="code-file">main.js</span>
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy" type="button">复制</button>
+        </div>
+<pre tag="javascript">import { Bar, Line, Pie } from "@vislite/chart";</pre>
+    </div>
+</section>
+
+<section>
+    <h2 id="first">第一个图表</h2>
+    <p>准备一个挂载容器，传入数据即可完成渲染；实例方法 <code>setData / setOption / resize / on / destroy</code> 与其余图表保持一致。</p>
+
+    <div class="code-card">
+        <div class="code-head">
+            <span class="code-file">main.js</span>
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy" type="button">复制</button>
+        </div>
+<pre tag="javascript">import { Bar } from "@vislite/chart";
+
+const bar = new Bar({
+    el: document.getElementById("root"),
+    xAxis: { value: ["Mon", "Tue", "Wed", "Thu"] },
+    data: [120, 200, 150, 80],
+    legend: { show: true },
+    tooltip: { show: true }
+});</pre>
+    </div>
+</section>
+
+<section>
+    <h2 id="tree">按需打包</h2>
+    <p>包内每个图表为独立模块并标记 <code>sideEffects: false</code>，构建工具只打包实际具名导入的图表；不提供深路径子入口，避免破坏摇树效果。</p>
+
+    <div class="code-card">
+        <div class="code-head">
+            <span class="code-file">main.js</span>
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy" type="button">复制</button>
+        </div>
+<pre tag="javascript">// 只用到折线图与饼图时，其余图表不会进入产物
+import { Line, Pie } from "@vislite/chart";</pre>
+    </div>
+</section>
+
+<section>
+    <h2 id="guide-option">配置模型</h2>
+    <p>配置为轻量扁平结构，构造时传入一个配置对象；通用项在所有图表间共用，各图表的专属配置见左侧对应图表文档。</p>
+    <div class="table-wrap">
+        <table class="api-options">
+            <thead>
+                <tr>
+                    <th class="col-name">字段</th>
+                    <th class="col-type">类型</th>
+                    <th>说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>el</code></td><td><code>HTMLElement</code></td><td>挂载容器，必填。</td></tr>
+                <tr><td><code>data</code></td><td><code>number[] | SeriesItem[] | ...</code></td><td>图表数据，形态随图表类型而定。</td></tr>
+                <tr><td><code>colors</code></td><td><code>string[]</code></td><td>系列循环配色，覆盖内置色板。</td></tr>
+                <tr><td><code>legend</code></td><td><code>object</code></td><td><code>show / top / left / data</code>，点击联动显隐。</td></tr>
+                <tr><td><code>tooltip</code></td><td><code>object</code></td><td><code>show / formatter?</code>，边界处自动翻转。</td></tr>
+                <tr><td><code>title</code></td><td><code>object</code></td><td><code>text / subtext / top / left / color?</code>。</td></tr>
+                <tr><td><code>theme</code></td><td><code>"light" | "dark" | "auto"</code></td><td>图表内文字、网格与提示配色。</td></tr>
+                <tr><td><code>animation</code></td><td><code>object</code></td><td><code>show / duration</code>，默认直出终态；<code>show: true</code> 开启入场补间。</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section>
+    <h2 id="guide-data">数据格式</h2>
+    <p>直角坐标图表支持单系列数值数组与多系列对象数组；饼系、漏斗、雷达、热力与三维图表各有对应形态。</p>
+    <div class="code-card">
+        <div class="code-head">
+            <span class="code-file">data.js</span>
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy" type="button">复制</button>
+        </div>
+<pre tag="javascript">// 单系列数值数组
+data: [120, 200, 150, 80]
+
+// 多系列对象数组
+data: [
+    { name: "预算", value: [120, 200, 150, 80], color: "#4c9be8" },
+    { name: "实际", value: [90, 160, 120, 60] }
+]
+
+// 饼 / 漏斗：单项 { name, value }
+data: [{ name: "A", value: 42 }, { name: "B", value: 33 }]
+
+// 热力图：number[][]，列类目取 xAxis.value，行类目取 yAxis.value
+data: [[12, 34, 22], [30, 18, 45]]
+
+// 三维散点：三元组坐标
+data: [[2, 5, 3], [4, 8, 6], [6, 3, 8]]</pre>
+    </div>
+</section>
+
+<section>
+    <h2 id="guide-theme">主题与配色</h2>
+    <p><code>theme</code> 支持三档：<code>light</code> 浅色、<code>dark</code> 深色、<code>auto</code> 跟随系统（<code>prefers-color-scheme</code>）。主题切换时文字、网格、坐标轴与内置提示一并适配；系列颜色由 <code>colors</code> 循环取色，也可在数据项内用 <code>color</code> 单独指定。</p>
+</section>
+
+<section>
+    <h2 id="guide-event">交互与事件</h2>
+    <p>图表内置悬浮提示与命中拾取，可通过 <code>on</code> 监听 <code>click</code>、<code>hover</code>、<code>legendselectchanged</code> 事件。悬停命中元素时高亮并展示提示，离开后自动隐藏；容器尺寸变化时通过 <code>ResizeObserver</code> 自动重排。</p>
+</section>
+
+<section>
+    <h2 id="api-methods">实例方法</h2>
+    <div class="table-wrap">
+        <table class="api-methods">
+            <thead>
+                <tr>
+                    <th class="col-method">方法</th>
+                    <th class="col-return">返回值</th>
+                    <th>说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>setData(data)</code></td><td><code>this</code></td><td>替换数据并重绘。</td></tr>
+                <tr><td><code>setOption(partial)</code></td><td><code>this</code></td><td>局部合并配置并刷新。</td></tr>
+                <tr><td><code>resize()</code></td><td><code>this</code></td><td>容器尺寸变化后手动重排（默认已自动监听）。</td></tr>
+                <tr><td><code>toggleLegend(index)</code></td><td><code>this</code></td><td>切换指定系列显隐，触发 <code>legendselectchanged</code>。</td></tr>
+                <tr><td><code>on(event, cb)</code></td><td><code>this</code></td><td>绑定事件。</td></tr>
+                <tr><td><code>off(event, cb?)</code></td><td><code>this</code></td><td>解绑事件。</td></tr>
+                <tr><td><code>getOption()</code></td><td><code>object</code></td><td>当前配置的深拷贝。</td></tr>
+                <tr><td><code>getData()</code></td><td><code>unknown</code></td><td>当前原始数据。</td></tr>
+                <tr><td><code>destroy()</code></td><td><code>this</code></td><td>销毁实例、解绑事件并释放画布。</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section>
+    <h2 id="api-events">事件载荷</h2>
+    <p>回调参数统一为 <code>{ type, seriesIndex, dataIndex, name, value, color, origin }</code>；三维命中载荷另含 <code>point</code> 世界坐标。</p>
+    <div class="code-card">
+        <div class="code-head">
+            <span class="code-file">events.js</span>
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy" type="button">复制</button>
+        </div>
+<pre tag="javascript">chart.on("click", function (item) {
+    console.log(item.name, item.value, item.color);
+});</pre>
+    </div>
+</section>
+
+<section>
+    <h2 id="api-types">类型定义</h2>
+    <p>包内附带 TypeScript 类型声明（<code>types/index.d.ts</code>）：通用配置、事件载荷、系列项与 11 个图表的构造签名、实例方法均已标注；在支持类型推断的构建工具中，传入配置与读取事件载荷会获得完整提示。</p>
+</section>
+
+<div class="callout warn">
+    <p class="callout-title">非兼容改造说明</p>
+    <p>v2.0.0 为重构版本：旧版扁平构造方式与历史别名不再兼容，升级时请按本文档的配置项迁移。</p>
+</div>

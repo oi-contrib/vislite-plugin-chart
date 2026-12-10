@@ -1,0 +1,110 @@
+<nav class="breadcrumb" aria-label="面包屑">
+    <a href="#/overview">首页</a>
+    <span class="sep">/</span>
+    <span>帮助</span>
+</nav>
+
+<h1><span class="class-name">Help</span> 帮助与迁移</h1>
+<p class="lead">v2.0.0 对项目进行了非兼容重构，本页汇总升级迁移要点、常见问题与报错排查；重型可视化能力请参考姊妹库 <strong><a href="https://handless-ui.github.io/H5Charts/" target="_blank" rel="noreferrer">H5Charts</a></strong>。</p>
+
+<section>
+    <h2 id="migration">从 v1.x 迁移到 v2.x</h2>
+    <p>本次重构调整了导出结构、构造方式与产物格式，旧版扁平构造写法与历史别名不再兼容，升级前请按下表核对迁移。</p>
+
+    <div class="table-wrap">
+        <table class="api-options">
+            <thead>
+                <tr>
+                    <th class="col-name">事项</th>
+                    <th class="col-type">v1.x（旧）</th>
+                    <th>v2.x（新）</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>引入方式</code></td>
+                    <td>扁平构造 / 历史别名</td>
+                    <td>具名导入：<code>import { Bar } from "@vislite/chart"</code></td>
+                </tr>
+                <tr>
+                    <td><code>构造方式</code></td>
+                    <td>旧版扁平参数</td>
+                    <td>配置对象构造：<code>new Bar({ el, xAxis, data, ... })</code></td>
+                </tr>
+                <tr>
+                    <td><code>产物格式</code></td>
+                    <td>单一产物</td>
+                    <td>拆分 UMD / ESM / CJS 三种格式，核心依赖外部化</td>
+                </tr>
+                <tr>
+                    <td><code>子入口</code></td>
+                    <td>深路径引用</td>
+                    <td>不再提供深路径子入口，统一从包入口具名取用，以保证摇树效果</td>
+                </tr>
+                <tr>
+                    <td><code>底层依赖</code></td>
+                    <td>随包打入</td>
+                    <td><code>vislite</code>、<code>@vislite/canvas</code>、<code>@vislite/renderer3d</code> 为 peer dependency，需自行安装</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="code-card">
+        <div class="code-head">
+            <span class="code-file">main.js</span>
+            <span class="code-lang">JavaScript</span>
+            <button class="code-copy" type="button">复制</button>
+        </div>
+<pre tag="javascript">import { Bar, Line, Pie } from "@vislite/chart";
+
+const bar = new Bar({
+    el: document.getElementById("root"),
+    xAxis: { value: ["Mon", "Tue", "Wed", "Thu"] },
+    data: [120, 200, 150, 80],
+    legend: { show: true },
+    tooltip: { show: true }
+});</pre>
+    </div>
+</section>
+
+<section>
+    <h2 id="faq">常见问题</h2>
+
+    <h3>安装后提示找不到 vislite / @vislite/canvas / @vislite/renderer3d</h3>
+    <p>这三个是 peer dependency，不会随本包自动安装，需在工程内单独安装；三维图表依赖 <code>@vislite/renderer3d</code>，二维图表依赖 <code>@vislite/canvas</code> 与 <code>vislite</code>。</p>
+
+    <h3>为什么按需打包（摇树）没有生效</h3>
+    <p>请确认：从包入口具名导入（<code>import { Line } from "@vislite/chart"</code>），不要使用深路径子入口，也不要用 <code>import * as</code> 全量引入。包已标记 <code>sideEffects: false</code>，构建工具只会保留实际导入的图表模块。</p>
+
+    <h3>图表挂载后不显示</h3>
+    <p>依次核对：挂载容器 <code>el</code> 是否存在且有明确宽高；数据与类目轴是否传入；容器是否被 CSS 压成 0 高度；浏览器控制台是否有依赖加载报错。容器尺寸变化时实例会通过 ResizeObserver 自动重排，必要时可手动调用 <code>resize()</code>。</p>
+
+    <h3>三维图表不显示或点位错位</h3>
+    <p>确认已安装并加载 <code>@vislite/renderer3d</code>；三维示例需传入类目轴或三元组坐标数据。相机、光照与坐标轴由内置默认场景提供，容器尺寸过小时适当放宽高度。</p>
+
+    <h3>在纯 Node 下直接 import ESM 产物报命名导出错误</h3>
+    <p>这是 CommonJS 与 ESM 互操作限制：renderer3d 侧存在 CommonJS 依赖，纯 Node 裸 import ESM 产物可能无法解析命名导出；在浏览器或 Webpack / Vite / Rollup 等打包工具中使用正常。请通过打包工具或 CJS 产物引入。</p>
+</section>
+
+<section>
+    <h2 id="troubleshooting">报错排查</h2>
+    <ul>
+        <li><strong>打包 ENOENT / 模块找不到</strong>：通常是按旧版深路径引入了底层依赖；请改为包入口具名导入，底层依赖由 external 外部化，不再从本包内解析深路径。</li>
+        <li><strong>渲染失败 / 画布空白</strong>：打开浏览器控制台查看 <code>[preview]</code> 或图表抛出的错误信息，优先核对依赖加载顺序与容器尺寸。</li>
+        <li><strong>主题颜色不对</strong>：确认 <code>theme</code> 取值为 <code>"light" | "dark" | "auto"</code>；<code>auto</code> 跟随系统 <code>prefers-color-scheme</code>。</li>
+    </ul>
+</section>
+
+<section>
+    <h2 id="feedback">反馈与资源</h2>
+    <p>遇到问题或提交需求，请前往 GitHub 仓库提交 Issue；重型可视化（多轴编排、数据缩放、视觉映射、桑基 / 旭日 / 关系网络等）请参考姊妹库。</p>
+    <div class="code-card">
+        <div class="code-head">
+            <span class="code-file">links</span>
+            <span class="code-lang">LINKS</span>
+        </div>
+<pre tag="shell">仓库：https://github.com/oi-contrib/vislite-plugin-chart
+姊妹库：https://handless-ui.github.io/H5Charts/</pre>
+    </div>
+</section>

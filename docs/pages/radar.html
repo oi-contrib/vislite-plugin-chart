@@ -1,0 +1,164 @@
+<nav class="breadcrumb" aria-label="面包屑">
+    <a href="#/overview">首页</a>
+    <span class="sep">/</span>
+    <span>图表</span>
+    <span class="sep">/</span>
+    <span>极坐标</span>
+</nav>
+
+<h1><span class="class-name">Radar</span> 雷达图</h1>
+<p class="lead">沿多条等距轴线刻画多维度能力多边形，支持面积填充、拐点标记与多系列叠加对比。</p>
+
+<div class="version-card">
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M10 2.5 17 6.5v7L10 17.5 3 13.5v-7Z" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M10 6.5v4m0 0 2.2 2.2M10 10.5 7.8 12.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    <p>维度由 <code>xAxis.value</code> 提供；各维度数值共用同一数值域，可通过 <code>max</code> 指定上限。</p>
+</div>
+
+<section>
+    <h2 id="example">基础示例</h2>
+    <p>准备一个挂载容器，传入类目轴与数据即可完成渲染；在在线 Playground 中编辑示例代码并实时查看效果。</p>
+    <a class="btn pg-open" href="./playground.html?chart=radar">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.4"/><path d="M6.2 5.4 10.4 8l-4.2 2.6Z" fill="currentColor"/></svg>
+        打开在线示例
+    </a>
+</section>
+
+
+    <section>
+        <h2 id="options">配置项</h2>
+        <p>下列为该图表的专属配置；<code>el / data / colors / legend / tooltip / title / animation / theme</code> 等通用项与其余图表共用，详见 <a href="#/overview">概览</a>。</p>
+        <div class="table-wrap">
+            <table class="api-options">
+                <thead>
+                    <tr>
+                        <th class="col-name">字段</th>
+                        <th class="col-type">类型</th>
+                        <th class="col-default">默认值</th>
+                        <th>说明</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>max</code></td>
+                    <td><code>number | null</code></td>
+                    <td><code>null</code></td>
+                    <td>数值上限，留空自动取最大值。</td>
+                </tr>
+                <tr>
+                    <td><code>splitNumber</code></td>
+                    <td><code>number</code></td>
+                    <td><code>4</code></td>
+                    <td>多边形网格层数。</td>
+                </tr>
+                <tr>
+                    <td><code>area</code></td>
+                    <td><code>boolean</code></td>
+                    <td><code>true</code></td>
+                    <td>是否填充系列面积。</td>
+                </tr>
+                <tr>
+                    <td><code>showPoint</code></td>
+                    <td><code>boolean</code></td>
+                    <td><code>true</code></td>
+                    <td>是否显示拐点圆点。</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2 id="data">数据格式</h2>
+        <h3>多系列</h3>
+        <div class="code-card">
+            <div class="code-head">
+                <span class="code-file">data.js</span>
+                <span class="code-lang">JavaScript</span>
+                <button class="code-copy" type="button">复制</button>
+            </div>
+<pre tag="javascript">data: [
+    { name: "角色A", value: [80, 65, 70, 55, 72, 68] },
+    { name: "角色B", value: [60, 82, 58, 75, 64, 70] }
+]</pre>
+        </div>
+    </section>
+
+    <section>
+        <h2 id="methods">实例方法</h2>
+        <div class="table-wrap">
+            <table class="api-methods">
+                <thead>
+                    <tr>
+                        <th class="col-method">方法</th>
+                        <th class="col-return">返回值</th>
+                        <th>说明</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td><code>setData(data)</code></td>
+                    <td><code>this</code></td>
+                    <td>替换数据并重绘。</td>
+                </tr>
+                <tr>
+                    <td><code>setOption(partial)</code></td>
+                    <td><code>this</code></td>
+                    <td>局部合并配置并刷新。</td>
+                </tr>
+                <tr>
+                    <td><code>resize()</code></td>
+                    <td><code>this</code></td>
+                    <td>容器尺寸变化后手动重排（默认已自动监听）。</td>
+                </tr>
+                <tr>
+                    <td><code>on(event, cb)</code></td>
+                    <td><code>this</code></td>
+                    <td>绑定事件：click / hover / legendselectchanged。</td>
+                </tr>
+                <tr>
+                    <td><code>off(event, cb?)</code></td>
+                    <td><code>this</code></td>
+                    <td>解绑事件。</td>
+                </tr>
+                <tr>
+                    <td><code>getOption()</code></td>
+                    <td><code>object</code></td>
+                    <td>当前配置的深拷贝。</td>
+                </tr>
+                <tr>
+                    <td><code>getData()</code></td>
+                    <td><code>unknown</code></td>
+                    <td>当前原始数据。</td>
+                </tr>
+                <tr>
+                    <td><code>destroy()</code></td>
+                    <td><code>this</code></td>
+                    <td>销毁实例、解绑事件并还原容器。</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2 id="events">事件</h2>
+        <p>回调参数统一为 <code>{ type, seriesIndex, dataIndex, name, value, color, origin }</code>。</p>
+        <div class="code-card">
+            <div class="code-head">
+                <span class="code-file">events.js</span>
+                <span class="code-lang">JavaScript</span>
+                <button class="code-copy" type="button">复制</button>
+            </div>
+<pre tag="javascript">chart.on("click", function (item) {
+    console.log(item.name, item.value, item.color);
+});</pre>
+        </div>
+    </section>
+
+<div class="callout warn">
+    <p class="callout-title">非兼容改造说明</p>
+    <p>v2.0.0 为重构版本：旧版扁平构造方式与历史别名不再兼容，升级时请按本文档的配置项迁移。多轴编排、数据缩放、视觉映射等重型能力请参考姊妹库 <strong><a href="https://handless-ui.github.io/H5Charts/" target="_blank" rel="noreferrer">H5Charts</a></strong>。</p>
+</div>

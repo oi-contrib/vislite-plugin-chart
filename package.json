@@ -1,13 +1,25 @@
 {
   "name": "@vislite/chart",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "description": "一些常用的可视化图表库",
-  "main": "./dist/chart.js",
+  "main": "./dist/chart.cjs.js",
+  "module": "./dist/chart.esm.mjs",
+  "browser": "./dist/chart.js",
   "typings": "./types/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/chart.esm.mjs",
+      "require": "./dist/chart.cjs.js",
+      "default": "./dist/chart.js"
+    },
+    "./package.json": "./package.json"
+  },
   "scripts": {
-    "start": "npm install && npm run dev",
-    "dev": "oipage-cli run \"rollup --config ./rollup.config.js -w\" \"oipage-cli serve -p 20000\"",
-    "build": "rollup --config ./rollup.config.js && terser ./dist/chart.js --compress --mangle --output ./dist/chart.min.js"
+    "dev": "rollup --config ./rollup.config.js -w",
+    "build": "rollup --config ./rollup.config.js && terser ./dist/chart.js --compress --mangle --output ./dist/chart.min.js",
+    "prepublishOnly": "npm run build"
   },
   "repository": {
     "type": "git",
@@ -24,14 +36,15 @@
   ],
   "license": "MIT",
   "devDependencies": {
+    "@oipage/cli": "^0.3.0",
     "@rollup/plugin-commonjs": "^28.0.6",
     "@rollup/plugin-node-resolve": "^16.0.1",
     "rollup": "^4.6.1",
     "terser": "^5.17.1"
   },
   "dependencies": {
-    "@vislite/canvas": "^1.1.0",
-    "oipage": "^1.5.0",
-    "vislite": "^1.7.0"
+    "@vislite/canvas": "^1.2.0",
+    "@vislite/renderer3d": "^0.1.0",
+    "vislite": "^2.0.0"
   }
 }
